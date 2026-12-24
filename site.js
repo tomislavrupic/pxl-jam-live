@@ -1,0 +1,129 @@
+'use strict'
+const $=s=>document.querySelector(s)
+const views=[...document.querySelectorAll('[data-view]')]
+const descriptions=[
+ 'Queue a scene on either side. Use the crossfader and cuts to bring it into the mix.',
+ 'Play the bass on A and adjust FM-16 on B. Each instrument opens in its own half of the mixer.',
+ 'Move around the Camelot wheel on A. The teal outline shows where B will land before you commit.',
+ 'Roll a new bass variation, adjust a few steps and apply it when it feels right.',
+ 'Record scene launches on the Studio timeline. Keep the sections you like and edit the rest.'
+]
+let active=0
+function show(i){
+ active=(i+views.length)%views.length
+ views.forEach((v,j)=>v.setAttribute('aria-pressed',j===active))
+ const v=views[active]
+ $('#screen').src='media/'+v.dataset.view+'.png'
+ $('#screen').alt='PXL JAM on Mac, '+v.textContent+' view'
+ $('#counter').textContent='0'+(active+1)+' / 05'
+ $('#explain').textContent=descriptions[active]
+}
+views.forEach((v,i)=>v.onclick=()=>show(i))
+$('.pager button').onclick=()=>show(active-1)
+$('.pager button:last-child').onclick=()=>show(active+1)
+const video=$('video'), player=$('#player'), photo=$('#photo')
+document.querySelectorAll('[data-play]').forEach(a=>a.onclick=e=>{
+ e.preventDefault()
+ player.showModal()
+ video.play().catch(()=>{})
+})
+player.addEventListener('close',()=>video.pause())
+$('#enlarge').onclick=()=>{
+ $('#photo img').src=$('#screen').src
+ $('#photo img').alt=$('#screen').alt
+ $('#photo .bar span').textContent=views[active].textContent
+ photo.showModal()
+}
+for(const modal of [player,photo]){
+ modal.querySelector('[data-close]').onclick=()=>modal.close()
+ modal.onclick=e=>{if(e.target===modal)modal.close()}
+}
+const entry=(parent,tag,text)=>{
+ const el=document.createElement(tag)
+ if(text)el.textContent=text
+ parent.append(el)
+ return el
+}
+const groups=window.jamFeatures.map((group,i)=>{
+ const b=entry($('#groups'),'button')
+ entry(b,'small',String(i+1).padStart(2,'0'))
+ b.append(group.title)
+ b.onclick=()=>{
+  groups.forEach(o=>o.setAttribute('aria-pressed',o===b))
+  const details=$('#details')
+  details.replaceChildren()
+  entry(details,'p',group.intro)
+  const list=entry(details,'dl')
+  for(const item of group.items){
+   const el=entry(list,'div')
+   entry(el,'dt',item.name)
+   entry(el,'dd',item.body)
+  }
+ }
+ return b
+})
+groups[0].click()
+
+// Two sets of contours share a baseline like the two sides of the desk.
+const canvas=$('#signal'),ctx=canvas.getContext('2d')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let visible=false,request=0,painted=-100,phase=0,width=0,height=0
+function draw(t){
+ const w=width,h=height
+ ctx.clearRect(0,0,w,h)
+ const x0=w*.56,y0=h*.50
+ for(let y=42;y<h-36;y+=24)for(let x=14;x<w-24;x+=24){
+  ctx.fillStyle='rgba(141,167,174,'+Math.max(0,.27-.72*Math.hypot((x-x0)/w*.5,(y-y0)/h))+')'
+  ctx.fillRect(x,y,1.3,1.3)
+ }
+ for(let bank=0;bank<2;bank++){
+  const sign=bank?-1:1
+  const grad=ctx.createLinearGradient(0,0,w,0)
+  const color=bank?'97,227,201':'255,124,62'
+  grad.addColorStop(0,'rgba('+color+',0)')
+  grad.addColorStop(.24,'rgba('+color+',0.18)')
+  grad.addColorStop(.48,'rgba('+color+',0.98)')
+  grad.addColorStop(.86,'rgba('+color+',1)')
+  grad.addColorStop(1,'rgba('+color+',0.3)')
+  ctx.strokeStyle=grad
+  for(let i=0;i<42;i++){
+   const j=i/41
+   ctx.globalAlpha=.4+.6*Math.pow(1-j,0.6)
+   ctx.lineWidth=i===0?2.45:Math.max(.92,Math.min(w/690,1.65))
+   ctx.beginPath()
+   for(let k=0;k<=280;k++){
+    const u=k/280,x=w*u
+    const a=10*u-1.6*j+bank*.84+t*.39
+    const b=18*u+1.94*j+bank*1.25-t*.26
+    const center=.61-.065*sign+.07*Math.sin(t*.25+bank)-.041*j
+    const bell=Math.exp(-Math.pow((u-center)/.236,2))
+    const roll=.06*Math.sin(a)+.045*Math.sin(b)+.03*Math.sin(30*u-.37*t+2*j)
+    const span=.24+.075*Math.cos(a+.04*t)+.06*Math.sin(b)-j*.26
+    const y=h*(.50-sign*(span*bell+roll+.12*(j-.5)*(1-bell))+.037*Math.sin(8*u-1.25*t))
+    k?ctx.lineTo(x,y):ctx.moveTo(x,y)
+   }
+   ctx.stroke()
+  }
+ }
+ ctx.globalAlpha=1
+}
+function frame(t){
+ request=0
+ if(!visible||document.hidden||player.open||photo.open||reduced.matches)return
+ if(t-painted>=41){
+  phase+=Math.min(.07,(t-painted)/1000)
+  painted=t;draw(phase)
+ }
+ request=requestAnimationFrame(frame)
+}
+function resume(){if(!request)request=requestAnimationFrame(frame)}
+new ResizeObserver(()=>{
+ const s=Math.min(devicePixelRatio||1,2)
+ width=canvas.clientWidth;height=canvas.clientHeight
+ canvas.width=Math.round(width*s);canvas.height=Math.round(height*s)
+ ctx.setTransform(s,0,0,s,0,0);draw(phase)
+}).observe(canvas)
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;resume()}).observe(canvas)
+document.addEventListener('visibilitychange',resume)
+for(const el of [photo,player])el.addEventListener('close',resume)
+reduced.addEventListener('change',resume)

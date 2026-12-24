@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PXL JAM — An improvisational DAW for Mac</title>
+<meta name="description" content="Play two eight-channel decks, shift keys together and reshape clips in the middle of a set. Watch a live PXL JAM take at 127 BPM.">
+<meta name="theme-color" content="#0c0f13">
+<meta property="og:title" content="PXL JAM — Two decks, one live set">
+<meta property="og:description" content="A live instrument for improvising with clips, synths and hardware on Mac. Watch the 127 BPM session.">
+<link rel="canonical" href="https://tomislavrupic.github.io/PXL-JAM/">
+<meta property="og:image" content="https://tomislavrupic.github.io/PXL-JAM/media/preview.png">
+<meta property="og:image:alt" content="PXL JAM title with the orange and teal waves of the two decks">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="features.js" defer></script><script src="site.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap nav">
+ <a class="brand" href="#top"><img src="mark.svg" width="36" height="32" alt="">Pixel Records</a>
+ <nav aria-label="Page"><a href="#instrument">Instrument</a><a href="#philosophy">Philosophy</a><a href="#features">Features</a></nav>
+ <a class="take" href="media/live.mp4" data-play><i></i> Live take</a>
+</header>
+<main>
+ <section class="intro wrap" aria-labelledby="jam">
+  <canvas id="signal" aria-hidden="true"></canvas>
+  <div class="copy">
+   <div class="meta">macOS <b>/</b> Development preview</div>
+   <h1 id="jam">PXL <em>JAM</em></h1>
+   <p>An improvisational DAW for Mac. Play two decks at once, shape a synth and rewrite a loop while the groove keeps going.</p>
+   <a href="media/live.mp4" class="play" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5Z"/></svg>Watch the jam <span>0:30</span></a>
+  </div>
+ </section>
+ <section class="wrap tour" id="instrument" aria-label="Instrument tour">
+  <div class="switches" role="group" aria-label="Choose a view">
+   <button aria-pressed="true" data-view="decks">Dual Decks</button>
+   <button aria-pressed="false" data-view="machines-stage">Instruments</button>
+   <button aria-pressed="false" data-view="camelot-linked-preview">Key link</button>
+   <button aria-pressed="false" data-view="deck-drafts-pitched">Sequencer</button>
+   <button aria-pressed="false" data-view="studio">Studio</button>
+  </div>
+  <figure>
+   <button id="enlarge" aria-label="Enlarge instrument screenshot"><img id="screen" src="media/decks.png" alt="The PXL JAM performance view with two eight-channel decks and a central crossfader." fetchpriority="high"><span aria-hidden="true">⤢</span></button>
+   <figcaption><span id="counter">01 / 05</span><span id="explain" aria-live="polite">Queue a scene on either side. Use the crossfader and cuts to bring it into the mix.</span>
+   <span class="pager"><button aria-label="Previous view">←</button><button aria-label="Next view">→</button></span></figcaption>
+  </figure>
+ </section>
+ <section class="manifest" id="philosophy">
+  <div class="wrap split">
+   <div><p class="meta">Philosophy</p><h2>Keep the<br>take alive<span>.</span></h2></div>
+   <div class="story">
+    <p>There’s a moment in a jam when you hear exactly what the bass should do next. By the time you stop to draw it in, that moment can be gone.</p>
+    <p>PXL JAM grew out of wanting to stay in that moment. Leave the groove running on one deck. Try a different bass line on the other. Turn a knob, give it a bar, then decide.</p>
+    <p>That’s why the editor opens where the clips were, the synth replaces just its own mixer, and new patterns wait for you to press Apply. A good surprise should be easy to keep.</p>
+   </div>
+  </div>
+ </section>
+ <section class="wrap guide" id="features">
+  <p class="meta">Inside PXL JAM</p>
+  <h2>Features<span>.</span></h2>
+  <div class="catalog"><div id="groups" role="group" aria-label="Feature groups"></div><article id="details" aria-live="polite"></article></div>
+ </section>
+ <section class="wrap session">
+  <div><p class="meta">16 bars &nbsp;/&nbsp; 127 BPM</p><h2>Live take<span>.</span></h2><p>Hear the FM-16 sweep into Fruitfly Acid in a continuous take from the Mac app.</p>
+  <a href="media/live.mp4" class="play" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5Z"/></svg>Watch the jam <span>0:30</span></a></div>
+  <a href="media/live.mp4" data-play class="sleeve" aria-label="Play the live take"><img src="media/cover.png" width="1080" height="1080" loading="lazy" alt="PXL JAM, live take at 127 BPM"></a>
+ </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="31" height="30">PXL JAM</a><span>Pixel Records</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="player" aria-label="Live take at 127 BPM">
+ <div class="bar">PXL JAM &nbsp; / &nbsp; Live take<button aria-label="Close video" data-close>×</button></div>
+ <video controls playsinline preload="none" poster="media/cover.png" src="media/live.mp4"><track kind="captions" label="English" src="media/live.vtt" srclang="en"></video>
+</dialog>
+<dialog id="photo" aria-label="Full instrument view"><div class="bar"><span></span><button aria-label="Close image" data-close>×</button></div><img alt=""></dialog>
+</body></html>

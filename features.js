@@ -1,0 +1,98 @@
+window.jamFeatures = [
+  {
+    title: 'Dual Decks',
+    intro: 'Play two sets at one tempo, with eight channels and eight scenes on each side.',
+    items: [
+      {name: 'Load either side', body: 'Bring in a factory song, a Studio session or an imported project. A new deck waits for your cue.'},
+      {name: 'Launch on the bar', body: 'Select A or B and press 1–8 to queue a scene. Click a single clip to bring one part in or out.'},
+      {name: 'Play an instrument', body: 'Click a machine name above its fader. Keys, drum pads and sound controls open on that side while the other mixer stays live.'},
+      {name: 'Crossfader and cuts', body: 'Cut the bass on B before fading across. Hold a cut for a temporary change and release to snap back.'},
+      {name: 'Save a set', body: 'A .pxlset file keeps both decks, the mix, instrument settings, applied clip edits and imported audio together.'}
+    ]
+  },
+  {
+    title: 'Camelot keys',
+    intro: 'Give each deck its own key or move both around the wheel together.',
+    items: [
+      {name: 'Minor and major', body: 'The inner ring runs from 1A to 12A in minor. The outer ring pairs each key with its relative major, from 1B to 12B.'},
+      {name: 'Link A → B', body: 'Set A to 7A and B to 8B. Link them and move A to 9A. B follows to 10B. Move B directly to set a new spacing.'},
+      {name: 'Preview the move', body: 'Hover over a key on A to see where B will land. Switch rings on A and the linked deck switches rings too.'},
+      {name: 'Now or next bar', body: 'Change keys immediately or cue both decks for the same downbeat. One undo restores both keys.'},
+      {name: 'Keep the drums steady', body: 'Melodic parts follow the new key. Drum hits, audio loops and Fixed MIDI keep their pitch. The original notes stay in the clip.'}
+    ]
+  },
+  {
+    title: 'Live clip editing',
+    intro: 'Edit a part where its clips sit, with scene launches still in reach.',
+    items: [
+      {name: 'One channel, two views', body: 'Click a channel name to open its clip above and its instrument below. Launch another scene from the header without losing your place.'},
+      {name: 'Piano roll', body: 'Draw or erase notes on a sixteenth-note grid. Switch between one, two, four and eight bars and page through the clip.'},
+      {name: 'Audio loops', body: 'Drop a recording onto a slot and trim it on the waveform. Fitting the loop to bars changes speed and pitch while preserving the source.'},
+      {name: 'Park a draft', body: 'Press Clips to return to the grid. Each deck can hold one unfinished draft. Resume it from Draft and press Apply before saving.'}
+    ]
+  },
+  {
+    title: 'Sequencers',
+    intro: 'Try a new pattern on one channel or change the harmony across several parts.',
+    items: [
+      {name: 'PXL Seq', body: 'Choose Arp, Bass or Urn. Set the chord, order and density, then edit individual steps in the draft.'},
+      {name: 'KITKAT Rhythm', body: 'Lock a hit or a rest. Turn up Chaos to vary the remaining steps every bar, every other bar or every fourth bar.'},
+      {name: 'Roll the dice', body: 'Pick a fresh seed for the current PXL Seq or KITKAT part. Each roll keeps drum locks and replaces the draft. Press Apply to update the clip.'},
+      {name: 'NDLR', body: 'Shift up to eight pitched clips in a scene by scale degree or semitone. Lock the channels you want to leave alone.'}
+    ]
+  },
+  {
+    title: 'Studio',
+    intro: 'Turn a live pass into an arrangement on the 13-lane Studio timeline.',
+    items: [
+      {name: 'Write a take', body: 'Launch scenes and clips in Studio while Write captures the changes on the timeline. Edit any bar independently afterward.'},
+      {name: 'Scale lock', body: 'Choose a root and one of 11 scales. Follow Key plays the nearest scale tone. Fixed MIDI preserves the pitches you entered.'},
+      {name: 'Duet', body: 'Play a call on one lane and hear a reply on another. Lock the steps you like and keep both parts as editable clips.'},
+      {name: 'Quick Rebuild', body: 'Set the tempo and first downbeat of a recording. Review four approximate stems and six editable parts before applying them to the timeline.'},
+      {name: 'MIDI and WAV', body: 'Export the timeline as MIDI or bounce a WAV with the built-in instruments. Save the editable arrangement and mix as a .pxljam project.'}
+    ]
+  },
+  {
+    title: 'Sound and visuals',
+    intro: 'Start with a built-in voice and shape how it sounds and looks in Studio.',
+    items: [
+      {name: '23 voices', body: 'Move from Fruitfly Acid to FM-16 on the same notes, or shape the pitch sweep and decay of PXL Kick.'},
+      {name: 'Modulation', body: 'Drag an LFO or envelope onto a knob. Patch both to the same control and set the depth and direction of each.'},
+      {name: 'Dual Filter', body: 'Drag two points to adjust cutoff and resonance. Run the filters in series or parallel and blend in the dry signal.'},
+      {name: 'FX patch bay', body: 'Reorder Chorus, Dub and Room with patch cables. Put Room before Dub to send the reverb through the delay.'},
+      {name: 'KITKAT visuals', body: 'Let drums drive motion and a synth control colour. Draw 16 steps of visual automation across one to eight bars.'}
+    ]
+  },
+  {
+    title: 'Audio and sync',
+    intro: 'Use Audio & Sync in the Mac app to set up your interface and external synths.',
+    items: [
+      {name: 'Device buffer', body: 'Check the sample rate and frames per buffer. Stop playback before changing the buffer. The setting affects every app using that device.'},
+      {name: 'Tuner', body: 'Choose a synth return and hold a steady note. Set the A4 reference and tune the instrument until the display reads zero cents.'},
+      {name: 'Latency measurement', body: 'Send seven short test notes and measure the audio return. Check the timing spread before applying an advance to scheduled Studio notes.'},
+      {name: 'MIDI clock', body: 'Send clock from either workspace to multiple outputs. Set a separate timing offset and optional Start and Stop messages for each port.'}
+    ]
+  },
+  {
+    title: 'Studio on Mac',
+    intro: 'The full Mac host adds plug-ins, hardware control and native recording to Studio.',
+    items: [
+      {name: 'Audio Units', body: 'Load a MIDI effect, an instrument and up to three stereo inserts per lane. Edit each plug-in in its own window.'},
+      {name: 'Modulation outputs', body: 'Route a lane’s LFO and envelope to plug-in parameters or external MIDI CC. Arm the outputs separately.'},
+      {name: 'Push 2', body: 'Use the controller pads to launch scenes, play notes and edit clips. Turn the encoders to adjust channel levels and instrument controls.'},
+      {name: 'Master recording', body: 'Record the output after the limiter, including hosted Audio Units, as a stereo 32-bit float WAV at the device sample rate.'},
+      {name: 'PXL VJ return', body: 'Monitor a running PXL VJ window inside Studio at up to 12 frames per second. The return carries video only.'}
+    ]
+  }
+]
+window.jamFeatures.push({
+  title: 'Astra preview',
+  intro: 'Let Astra suggest a running order for existing scenes in Dual Decks on Mac. You decide what it can touch and when it starts.',
+  items: [
+    {name: 'Connect', body: 'Use Sign in with ChatGPT through the official Codex CLI. Suggestions require an internet connection and access to Codex.'},
+    {name: 'Set boundaries', body: 'Protect either deck. Pick the allowed scenes, the length of each move, the total bar limit and whether a scene may repeat.'},
+    {name: 'Review the handoff', body: 'Ask for a direction in your own words. JAM checks the numbers against your limits. Review the proposed order before you run it.'},
+    {name: 'Stay in control', body: 'Run the moves from the next bar. Click Stop Astra or launch a clip yourself to take over without stopping the set.'},
+    {name: 'What gets shared', body: 'The request includes your direction, limits, allowed scene numbers and clip counts. Your audio, MIDI and project names stay on your Mac.'}
+  ]
+})
