@@ -1,6 +1,7 @@
 window.jamFeatures = [
   {
     title: 'Dual Decks',
+    screen: {file: 'decks', alt: 'Two banks of clips with their own keys and a shared crossfader.', frame: [0, 58, 1500, 535, 1500]},
     intro: 'Play two sets at one tempo, with eight channels and eight scenes on each side.',
     items: [
       {name: 'Load either side', body: 'Bring in a factory song, a Studio session or an imported project. A new deck waits for your cue.'},
@@ -12,6 +13,7 @@ window.jamFeatures = [
   },
   {
     title: 'Camelot keys',
+    screen: {file: 'camelot-linked-preview', alt: 'Linked Camelot wheel with the minor and major rings and the next key preview.', frame: [0, 64, 747, 464, 1500]},
     intro: 'Give each deck its own key or move both around the wheel together.',
     items: [
       {name: 'Minor and major', body: 'The inner ring runs from 1A to 12A in minor. The outer ring pairs each key with its relative major, from 1B to 12B.'},
@@ -23,6 +25,7 @@ window.jamFeatures = [
   },
   {
     title: 'Live clip editing',
+    screen: {file: 'features/editor', alt: 'A bass clip open in the MIDI piano roll on Deck A.', frame: [0, 67, 746, 460, 1500]},
     intro: 'Edit a part where its clips sit, with scene launches still in reach.',
     items: [
       {name: 'One channel, two views', body: 'Click a channel name to open its clip above and its instrument below. Launch another scene from the header without losing your place.'},
@@ -32,6 +35,7 @@ window.jamFeatures = [
   },
   {
     title: 'Sampler',
+    screen: {file: 'features/sampler', alt: 'A waveform in Slice mode above the 16 pads and step controls.', frame: [0, 61, 717, 454, 1440]},
     intro: 'Drop a recording onto a clip slot, trim it on the waveform and play it four ways.',
     items: [
       {name: 'Loop', body: 'Fit the recording to a bar count. Speed and pitch move together as you change tempo.'},
@@ -43,6 +47,7 @@ window.jamFeatures = [
   },
   {
     title: 'Dynamics',
+    screen: {file: 'features/dynamics', alt: 'Master compressor, tube drive, limiter and sidechain with source and target controls.', frame: [0, 580, 1440, 300, 1440]},
     intro: 'Shape the mix across both decks while the clips and crossfader stay in reach.',
     items: [
       {name: 'Compressor', body: 'Try Glue for gentle compression or Punch to let the attack through. Watch the meter as you set the threshold.'},
@@ -53,6 +58,7 @@ window.jamFeatures = [
   },
   {
     title: 'Sequencers',
+    screen: {file: 'deck-drafts-pitched', alt: 'A 16-step bass draft in PXL Seq with notes and rests.', frame: [0, 66, 748, 456, 1500]},
     intro: 'Try a new pattern on one channel or change the harmony across several parts.',
     items: [
       {name: 'PXL Seq', body: 'Choose Arp, Bass or Urn. Set the chord, order and density, then edit individual steps in the draft.'},
@@ -63,6 +69,7 @@ window.jamFeatures = [
   },
   {
     title: 'Studio',
+    screen: {file: 'studio', alt: 'The Studio workspace with thirteen tracks and an instrument inspector.', frame: [0, 0, 1500, 912, 1500]},
     intro: 'Turn a live pass into an arrangement on the 13-lane Studio timeline.',
     items: [
       {name: 'Write a take', body: 'Launch scenes and clips in Studio while Write captures the changes on the timeline. Edit any bar independently afterward.'},
@@ -74,6 +81,7 @@ window.jamFeatures = [
   },
   {
     title: 'Sound and visuals',
+    screen: {file: 'features/visuals', alt: 'KITKAT visual controls and the desert scene in the PXL VJ monitor.', frame: [0, 513, 1440, 337, 1440]},
     intro: 'Start with a built-in voice and shape how it sounds and looks in Studio.',
     items: [
       {name: '23 voices', body: 'Move from Fruitfly Acid to FM-16 on the same notes, or shape the pitch sweep and decay of PXL Kick.'},
@@ -85,6 +93,7 @@ window.jamFeatures = [
   },
   {
     title: 'Audio and sync',
+    screen: {file: 'features/routing', alt: 'Studio MIDI routing with buttons for Audio & Sync, Tuner and MIDI latency.', frame: [285, 210, 870, 441, 1440]},
     intro: 'Use Audio & Sync in the Mac app to set up your interface and external synths.',
     items: [
       {name: 'Device buffer', body: 'Check the sample rate and frames per buffer. Stop playback before changing the buffer. The setting affects every app using that device.'},
@@ -95,6 +104,7 @@ window.jamFeatures = [
   },
   {
     title: 'Studio on Mac',
+    screen: {file: 'features/modulation', alt: 'The modulation output panel with the LFO and its assignments.', frame: [0, 521, 1100, 329, 1440]},
     intro: 'The full Mac host adds plug-ins, hardware control and native recording to Studio.',
     items: [
       {name: 'Audio Units', body: 'Load a MIDI effect, an instrument and up to three stereo inserts per lane. Edit each plug-in in its own window.'},
@@ -108,6 +118,7 @@ window.jamFeatures = [
 ]
 window.jamFeatures.push({
   title: 'Astra',
+  screen: {file: 'features/astra', alt: 'Astra Follow A with drums and bass selected on Deck B and three levels of activity.', frame: [287, 36, 706, 684, 1280]},
   intro: 'Play Deck A and let selected instruments on B answer you each bar. Follow A runs locally without an account.',
   items: [
     {name: 'Follow A', body: 'Choose instruments on B and review their quiet, medium and busy clips. As you play more notes on A, B can bring in busier parts.'},

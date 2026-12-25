@@ -69,6 +69,12 @@ h2{font-size:clamp(56px,6.6vw,108px)}
 #groups [aria-pressed=true],#groups button:hover,#groups [aria-pressed=true] small{color:var(--orange)}
 #groups [aria-pressed=true]:after{content:'→';margin-left:auto}
 #details>p{font-size:clamp(23px,2.1vw,34px);line-height:1.22;font-weight:710;letter-spacing:-.04em;margin:0 0 27px;text-wrap:pretty}
+#details{min-width:0}
+.featureScreen{display:block;position:relative;width:100%;margin-bottom:26px;overflow:hidden;background:#171c22;border:1px solid #38404a;border-radius:9px;cursor:zoom-in}
+.featureScreen img{position:absolute;display:block;height:auto;max-width:none}
+.featureScreen span{position:absolute;right:9px;bottom:9px;width:32px;height:32px;display:grid;place-items:center;line-height:1;background:#0b0e13ed;border:1px solid #cedae250;border-radius:5px;font-size:21px}
+.featureScreen:is(:hover,:focus-visible) span{color:var(--black);background:var(--teal)}
+@media(min-width:741px) and (min-height:790px){#groups{position:sticky;top:24px}}
 dl{margin:0}
 dl div{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:30% auto;gap:6%}
 dt{font-weight:700;color:var(--teal)}

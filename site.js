@@ -28,12 +28,14 @@ document.querySelectorAll('[data-play]').forEach(a=>a.onclick=e=>{
  video.play().catch(()=>{})
 })
 player.addEventListener('close',()=>video.pause())
-$('#enlarge').onclick=()=>{
- $('#photo img').src=$('#screen').src
- $('#photo img').alt=$('#screen').alt
- $('#photo .bar span').textContent=views[active].textContent
+function showImage(img,label){
+ $('#photo img').src=img.src
+ $('#photo img').alt=img.alt
+ $('#photo .bar span').textContent=label
+ photo.setAttribute('aria-label',label+' screenshot')
  photo.showModal()
 }
+$('#enlarge').onclick=()=>showImage($('#screen'),views[active].textContent)
 for(const modal of [player,photo]){
  modal.querySelector('[data-close]').onclick=()=>modal.close()
  modal.onclick=e=>{if(e.target===modal)modal.close()}
@@ -44,6 +46,24 @@ const entry=(parent,tag,text)=>{
  parent.append(el)
  return el
 }
+// Show just the controls being discussed. Enlarge reveals the whole desk.
+function showFeature(parent,group){
+ const {file,alt,frame:[x,y,w,h,original]}=group.screen
+ const view=entry(parent,'button')
+ view.className='featureScreen'
+ view.setAttribute('aria-label','Enlarge '+group.title+' screenshot')
+ view.setAttribute('aria-haspopup','dialog')
+ view.style.aspectRatio=w+' / '+h
+ const img=entry(view,'img')
+ img.alt=alt
+ img.style.width=(100*original/w)+'%'
+ img.style.left=(-100*x/w)+'%'
+ img.style.top=(-100*y/h)+'%'
+ img.src='media/'+file+'.png'
+ img.onerror=()=>view.remove()
+ entry(view,'span','⤢').setAttribute('aria-hidden','true')
+ view.onclick=()=>showImage(img,group.title)
+}
 const groups=window.jamFeatures.map((group,i)=>{
  const b=entry($('#groups'),'button')
  entry(b,'small',String(i+1).padStart(2,'0'))
@@ -53,12 +73,15 @@ const groups=window.jamFeatures.map((group,i)=>{
   const details=$('#details')
   details.replaceChildren()
   entry(details,'p',group.intro)
+  showFeature(details,group)
   const list=entry(details,'dl')
   for(const item of group.items){
    const el=entry(list,'div')
    entry(el,'dt',item.name)
    entry(el,'dd',item.body)
   }
+  if(document.activeElement===b&&details.getBoundingClientRect().top<-48)
+   details.scrollIntoView({block:'start',behavior:'instant'})
  }
  return b
 })
