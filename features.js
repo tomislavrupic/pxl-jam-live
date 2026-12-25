@@ -132,3 +132,15 @@ window.jamFeatures.push({
     {name: 'What gets shared', body: 'Online requests send your directions, limits and clip or scene numbers with counts. Your audio and MIDI stay on your Mac.'}
   ]
 })
+window.jamFeatures.push({
+  title: 'PXL Music preview',
+  screen: {file: 'features/pixel-music', alt: 'Pixel Music preview with a melody guide, project selection and MIDI and ABC export controls.', frame: [370, 18, 720, 854, 1460]},
+  intro: 'Bring a recording into JAM, change the notes and play it with your own sounds.',
+  items: [
+    {name: 'Try it in JAM', body: 'Save a copy of your set. Open Studio → Pixel Music Preview and choose Recreate in JAM. Set the destination and tempo first. Choosing a local audio file starts the import and replaces the destination in memory.'},
+    {name: 'Edit the parts', body: 'JAM estimates notes and rhythms on a sixteenth-note grid. Check the downbeat and bass line. Tweak the clips, save MIDI or export four rough stems as WAVs.'},
+    {name: 'Split the decks', body: 'Stop playback and choose Both decks before importing. Launch matching scenes to play keys on A and rhythm and bass on B.'},
+    {name: 'Save a guide', body: 'Pick a melody from a deck, the live mix or Studio. Save MIDI keeps the active MIDI parts on separate tracks. Save ABC writes a score with your melody and optional harmony.'},
+    {name: 'Connect PXL Music', body: 'PXL Music is a separate app in development. For direct exchange, run a compatible version on this Mac and allow local access. Click Connect in JAM and review the helper before approving. With generation enabled, send a guide to a project, then bring the finished WAV back into JAM.'}
+  ]
+})
