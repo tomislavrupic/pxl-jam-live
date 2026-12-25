@@ -9,7 +9,7 @@ button{color:inherit;cursor:pointer;background:none;border:0;padding:0;font:inhe
 :focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 a,button{transition:background .18s,color .18s,transform .18s}
 .wrap{width:min(88%,1280px);margin-inline:auto}
-.nav,.brand,.take,nav,.play,figcaption,.pager,footer,.switches,.bar{display:flex;align-items:center}
+.nav,.brand,.take,nav,figcaption,.pager,footer,.switches,.bar{display:flex;align-items:center}
 .nav{height:92px;position:relative;z-index:2;gap:46px;border-bottom:1px solid var(--line);font-size:15px;font-weight:620}
 .brand{font-size:21px;font-weight:800;letter-spacing:-.05em;gap:10px;margin-right:auto}
 nav{gap:38px;color:#c9cdd2}
@@ -28,10 +28,22 @@ h1,h2{font-weight:950;line-height:.96;letter-spacing:-.072em}
 h1{font-size:clamp(84px,10.6vw,158px);white-space:nowrap;word-spacing:-.11em;margin-left:-.055em}
 em,h2 span{color:var(--orange);font-style:normal}
 .copy p,.session p:not(.meta){font-size:clamp(18px,1.58vw,23px);line-height:1.45;max-width:23em;letter-spacing:-.023em;color:#c3cad2;margin:24px 0 32px;text-wrap:pretty}
-.play{background:var(--orange);color:#17120e;width:fit-content;padding:0 20px;height:56px;border-radius:7px;gap:12px;font-weight:750}
-.play:hover{transform:translateY(-2px);background:#ff985e}
-.play svg{width:18px;height:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.download,.play{display:flex;align-items:center;justify-content:center;background:var(--orange);color:#17120e;width:fit-content;padding:0 20px;height:56px;border-radius:7px;gap:12px;font-weight:750}
+.download:hover,.play:hover{transform:translateY(-2px);background:#ff985e}
+.download svg{width:21px;height:21px}
+.play svg{width:18px;height:18px;fill:currentColor}
 .play span{margin-left:7px;letter-spacing:.02em;border-left:1px solid #803c1b65;padding-left:17px}
+.actions .play{color:var(--ink);background:var(--black);border:1px solid #444a52}
+.actions .play:hover{background:#242b33}
+.actions .play span{color:var(--muted);border-color:#444a52}
+.release{margin-top:16px;font-size:15px;color:var(--muted);max-width:29em}
+.setup{display:grid;grid-template-columns:110px auto}
+.setup details{grid-area:1/1/2/-1;color:#c3cad2}
+.setup summary,.setup a{width:fit-content;color:var(--teal);font-weight:620;cursor:pointer;padding:7px 0}
+.setup a{grid-area:1/2;align-self:start;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#525962}
+.setup a:hover{color:var(--ink);text-decoration-color:currentColor}
+.setup summary:hover,.setup a:hover{text-decoration:underline;text-underline-offset:4px}
 .switches{gap:30px;justify-content:center;margin:0 auto 20px}
 .switches button{color:var(--muted);font-size:16px;position:relative;padding:8px 0;font-weight:620}
 .switches button:hover,.switches [aria-pressed=true]{color:white}
@@ -85,7 +97,7 @@ dialog video{display:block;width:min(90vw,80dvh,800px);aspect-ratio:1}
  #signal{position:relative;order:2;width:122%;height:clamp(180px,49vw,305px);margin:0 -11% 8px;right:auto;mask-image:none;-webkit-mask-image:none}
  .switches{gap:0;justify-content:space-between;margin-bottom:13px}
  .switches button{font-size:clamp(11px,3vw,16px);letter-spacing:-.03em}
- .play{height:50px;font-size:16px}
+ .download,.play{height:50px;font-size:16px}.release{font-size:14px}
  #enlarge{border-radius:5px}#enlarge span{font-size:17px;width:30px;height:30px;right:5px;bottom:5px}
  figcaption{display:grid;grid-template-columns:1fr auto;gap:16px;margin:17px 0 52px;font-size:15px}
  #counter{display:none}.pager button{width:34px;height:35px}
@@ -100,4 +112,16 @@ dialog video{display:block;width:min(90vw,80dvh,800px);aspect-ratio:1}
 h1{word-spacing:0;letter-spacing:-.055em}
 h1 em{margin-left:.025em}
 @media(min-width:741px) and (max-width:970px){.copy p{max-width:88%}}
+@media(min-width:741px) and (max-width:1040px),(max-width:530px){
+ .actions{gap:8px}.actions a{padding:0 12px;gap:7px;font-size:15px}
+ .actions .play span{display:none}
+}
+@media(max-width:385px){
+ .actions a{padding:0 10px;font-size:14px}
+ .actions svg{width:16px}
+}
+@media(max-width:355px){
+ .actions a{width:100%;font-size:15px}
+ .actions .play span{display:inline}
+}
 @media(max-width:365px){.nav{gap:9px}.brand{font-size:15px;gap:4px}nav{gap:11px;font-size:13px}}

@@ -27,8 +27,28 @@ window.jamFeatures = [
     items: [
       {name: 'One channel, two views', body: 'Click a channel name to open its clip above and its instrument below. Launch another scene from the header without losing your place.'},
       {name: 'Piano roll', body: 'Draw or erase notes on a sixteenth-note grid. Switch between one, two, four and eight bars and page through the clip.'},
-      {name: 'Audio loops', body: 'Drop a recording onto a slot and trim it on the waveform. Fitting the loop to bars changes speed and pitch while preserving the source.'},
       {name: 'Park a draft', body: 'Press Clips to return to the grid. Each deck can hold one unfinished draft. Resume it from Draft and press Apply before saving.'}
+    ]
+  },
+  {
+    title: 'Sampler',
+    intro: 'Drop a recording onto a clip slot, trim it on the waveform and play it four ways.',
+    items: [
+      {name: 'Loop', body: 'Fit the recording to a bar count. Speed and pitch move together as you change tempo.'},
+      {name: 'Beats', body: 'Keep the original pitch and trigger each beat in time with the deck.'},
+      {name: 'Slice', body: 'Split the recording across 16 pads. Tap the slices in a new order to build a rhythm.'},
+      {name: 'One-shot', body: 'Play the whole sample at a different pitch on each pad.'},
+      {name: 'Write', body: 'Record Slice or One-shot pads into a repeating bar. Tune, reverse or repeat individual steps as you play.'}
+    ]
+  },
+  {
+    title: 'Dynamics',
+    intro: 'Shape the mix across both decks while the clips and crossfader stay in reach.',
+    items: [
+      {name: 'Compressor', body: 'Try Glue for gentle compression or Punch to let the attack through. Watch the meter as you set the threshold.'},
+      {name: 'Tube', body: 'Blend in MEGATUBELAS Classic between the compressor and limiter. Turn up Drive, then use Mix to bring the clean signal back.'},
+      {name: 'Limiter', body: 'Set the output ceiling and release time. Check the gain reduction as you fade between decks.'},
+      {name: 'Sidechain', body: 'Choose a kick as the source and a bass as the target. Set how far the bass dips on each hit and how quickly it comes back.'}
     ]
   },
   {
@@ -81,18 +101,19 @@ window.jamFeatures = [
       {name: 'Modulation outputs', body: 'Route a lane’s LFO and envelope to plug-in parameters or external MIDI CC. Arm the outputs separately.'},
       {name: 'Push 2', body: 'Use the controller pads to launch scenes, play notes and edit clips. Turn the encoders to adjust channel levels and instrument controls.'},
       {name: 'Master recording', body: 'Record the output after the limiter, including hosted Audio Units, as a stereo 32-bit float WAV at the device sample rate.'},
+      {name: 'OSC output', body: 'Choose Send OSC to PXL VJ in the Studio menu to send tempo, beat, scenes and mix changes to a compatible OSC receiver on this Mac.'},
       {name: 'PXL VJ return', body: 'Monitor a running PXL VJ window inside Studio at up to 12 frames per second. The return carries video only.'}
     ]
   }
 ]
 window.jamFeatures.push({
-  title: 'Astra preview',
-  intro: 'Let Astra suggest a running order for existing scenes in Dual Decks on Mac. You decide what it can touch and when it starts.',
+  title: 'Astra',
+  intro: 'Play Deck A and let selected instruments on B answer you each bar. Follow A runs locally without an account.',
   items: [
-    {name: 'Connect', body: 'Use Sign in with ChatGPT through the official Codex CLI. Suggestions require an internet connection and access to Codex.'},
-    {name: 'Set boundaries', body: 'Protect either deck. Pick the allowed scenes, the length of each move, the total bar limit and whether a scene may repeat.'},
-    {name: 'Review the handoff', body: 'Ask for a direction in your own words. JAM checks the numbers against your limits. Review the proposed order before you run it.'},
-    {name: 'Stay in control', body: 'Run the moves from the next bar. Click Stop Astra or launch a clip yourself to take over without stopping the set.'},
-    {name: 'What gets shared', body: 'The request includes your direction, limits, allowed scene numbers and clip counts. Your audio, MIDI and project names stay on your Mac.'}
+    {name: 'Follow A', body: 'Choose instruments on B and review their quiet, medium and busy clips. As you play more notes on A, B can bring in busier parts.'},
+    {name: 'Harmony', body: 'Let pitched clips follow A’s key and the notes you play. Play a lane on B yourself to take it back.'},
+    {name: 'Optional planning', body: 'For online suggestions, sign in to the Codex CLI with your own ChatGPT account. With Codex access, you can ask Astra for a clip map or scene order.'},
+    {name: 'Scene planner', body: 'Protect A and ask for four different scenes on B, four bars each, from sparse to full. Check the order before you start.'},
+    {name: 'What gets shared', body: 'Online requests send your directions, limits and clip or scene numbers with counts. Your audio and MIDI stay on your Mac.'}
   ]
 })
