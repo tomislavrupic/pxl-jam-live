@@ -1,13 +1,14 @@
 window.jamFeatures = [
   {
     title: 'Dual Decks',
-    screen: {file: 'decks', alt: 'Two banks of clips with their own keys and a shared crossfader.', frame: [0, 58, 1500, 535, 1500]},
+    screen: {file: 'decks', alt: 'Two banks of clips, a shared crossfader and separate dub echo and reverb sends.', frame: [0, 60, 1500, 670, 1500]},
     intro: 'Play two sets at one tempo, with eight channels and eight scenes on each side.',
     items: [
       {name: 'Load either side', body: 'Bring in a factory song, a Studio session or an imported project. A new deck waits for your cue.'},
       {name: 'Launch on the bar', body: 'Select A or B and press 1–8 to queue a scene. Click a single clip to bring one part in or out.'},
       {name: 'Play an instrument', body: 'Click a machine name above its fader. Keys, drum pads and sound controls open on that side while the other mixer stays live.'},
       {name: 'Crossfader and cuts', body: 'Cut the bass on B before fading across. Hold a cut for a temporary change and release to snap back.'},
+      {name: 'Dub one hit', body: 'Leave the deck sends off. Hold DUB on the drum channel for one hit, then let go and hear the repeats trail off. Use REV to add space to just the synth.'},
       {name: 'Save a set', body: 'A .pxlset file keeps both decks, the mix, instrument settings, applied clip edits and imported audio together.'}
     ]
   },
@@ -28,6 +29,7 @@ window.jamFeatures = [
     screen: {file: 'features/editor', alt: 'A bass clip open in the MIDI piano roll on Deck A.', frame: [0, 67, 746, 460, 1500]},
     intro: 'Edit a part where its clips sit, with scene launches still in reach.',
     items: [
+      {name: 'Start with silence', body: 'Click + in an empty slot to create a blank one-bar MIDI clip. Draw the first note in the piano roll.'},
       {name: 'One channel, two views', body: 'Click a channel name to open its clip above and its instrument below. Launch another scene from the header without losing your place.'},
       {name: 'Piano roll', body: 'Draw or erase notes on a sixteenth-note grid. Switch between one, two, four and eight bars and page through the clip.'},
       {name: 'Park a draft', body: 'Press Clips to return to the grid. Each deck can hold one unfinished draft. Resume it from Draft and press Apply before saving.'}
@@ -61,6 +63,7 @@ window.jamFeatures = [
     screen: {file: 'deck-drafts-pitched', alt: 'A 16-step bass draft in PXL Seq with notes and rests.', frame: [0, 66, 748, 456, 1500]},
     intro: 'Try a new pattern on one channel or change the harmony across several parts.',
     items: [
+      {name: 'Step automation', body: 'Switch from Faders to Console, click Steps and pick a MIDI clip. Turn a knob to change just one sixteenth. Double-click to clear the change.'},
       {name: 'PXL Seq', body: 'Choose Arp, Bass or Urn. Set the chord, order and density, then edit individual steps in the draft.'},
       {name: 'KITKAT Rhythm', body: 'Lock a hit or a rest. Turn up Chaos to vary the remaining steps every bar, every other bar or every fourth bar.'},
       {name: 'Roll the dice', body: 'Pick a fresh seed for the current PXL Seq or KITKAT part. Each roll keeps drum locks and replaces the draft. Press Apply to update the clip.'},
@@ -84,7 +87,7 @@ window.jamFeatures = [
     screen: {file: 'features/visuals', alt: 'KITKAT visual controls and the desert scene in the PXL VJ monitor.', frame: [0, 513, 1440, 337, 1440]},
     intro: 'Start with a built-in voice and shape how it sounds and looks in Studio.',
     items: [
-      {name: '23 voices', body: 'Move from Fruitfly Acid to FM-16 on the same notes, or shape the pitch sweep and decay of PXL Kick.'},
+      {name: 'Synth presets', body: 'Open a MIDI instrument and try the 26 Polyeight and 13 Neutron sounds. Use Test note to audition one, then shape it in Sound and FX.'},
       {name: 'Modulation', body: 'Drag an LFO or envelope onto a knob. Patch both to the same control and set the depth and direction of each.'},
       {name: 'Dual Filter', body: 'Drag two points to adjust cutoff and resonance. Run the filters in series or parallel and blend in the dry signal.'},
       {name: 'FX patch bay', body: 'Reorder Chorus, Dub and Room with patch cables. Put Room before Dub to send the reverb through the delay.'},
@@ -96,6 +99,7 @@ window.jamFeatures = [
     screen: {file: 'features/routing', alt: 'Studio MIDI routing with buttons for Audio & Sync, Tuner and MIDI latency.', frame: [285, 210, 870, 441, 1440]},
     intro: 'Use Audio & Sync in the Mac app to set up your interface and external synths.',
     items: [
+      {name: 'Headphone cue', body: 'Shift-click a headphone button and choose a spare stereo output pair. Cue B while the crossfader stays on A, then fade across when you’re ready.'},
       {name: 'Device buffer', body: 'Check the sample rate and frames per buffer. Stop playback before changing the buffer. The setting affects every app using that device.'},
       {name: 'Tuner', body: 'Choose a synth return and hold a steady note. Set the A4 reference and tune the instrument until the display reads zero cents.'},
       {name: 'Latency measurement', body: 'Send seven short test notes and measure the audio return. Check the timing spread before applying an advance to scheduled Studio notes.'},
