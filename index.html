@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=0.10.6-beta.41">
-<script src="features.js?v=0.10.6-beta.41" defer></script><script src="site.js" defer></script>
+<link rel="stylesheet" href="style.css?v=0.10.6-beta.41-prism">
+<script src="features.js?v=0.10.6-beta.41" defer></script><script src="site.js?v=0.10.6-beta.41-prism" defer></script>
 </head>
 <body id="top">
 <header class="wrap nav">
@@ -32,7 +32,7 @@
    <p>An improvisational DAW for Mac. Play across two decks, record in key on Push 2 and turn a knob to change the sound of a single step.</p>
    <div class="actions">
     <a class="download" href="https://github.com/tomislavrupic/pxl-jam-live/releases/download/v0.10.6-beta.41/PXL-JAM-0.10.6-beta.41-macOS-universal.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download for Mac</a>
-    <a href="media/live.mp4" class="play" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5Z"/></svg>Watch the jam <span>0:30</span></a>
+    <a href="media/prism-rain.mp4" class="play" data-play="prism" aria-haspopup="dialog" aria-controls="prism" aria-label="Watch Prism Rain, a 30-second Push 2 demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5Z"/></svg>Watch Prism Rain <span>0:30</span></a>
    </div>
    <div class="release">
     Apple silicon + Intel &nbsp;·&nbsp; Notarized by Apple
@@ -84,6 +84,10 @@
  </section>
 </main>
 <footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="31" height="30">PXL JAM</a><span>Pixel Records</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="prism" aria-labelledby="prismTitle">
+ <div class="bar"><span id="prismTitle">Prism Rain &nbsp; / &nbsp; Push 2 demo</span><button aria-label="Close video" data-close>×</button></div>
+ <video controls playsinline preload="none" poster="media/prism-rain.jpg" src="media/prism-rain.mp4"><track kind="captions" label="English" src="media/prism-rain.vtt" srclang="en"></video>
+</dialog>
 <dialog id="player" aria-label="Live take at 127 BPM">
  <div class="bar">PXL JAM &nbsp; / &nbsp; Live take<button aria-label="Close video" data-close>×</button></div>
  <video controls playsinline preload="none" poster="media/cover.png" src="media/live.mp4"><track kind="captions" label="English" src="media/live.vtt" srclang="en"></video>

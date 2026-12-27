@@ -21,13 +21,16 @@ function show(i){
 views.forEach((v,i)=>v.onclick=()=>show(i))
 $('.pager button').onclick=()=>show(active-1)
 $('.pager button:last-child').onclick=()=>show(active+1)
-const video=$('video'), player=$('#player'), photo=$('#photo')
+const players=[$('#prism'),$('#player')], photo=$('#photo')
 document.querySelectorAll('[data-play]').forEach(a=>a.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ const player=document.getElementById(a.dataset.play||'player')
+ const video=player.querySelector('video')
  e.preventDefault()
  player.showModal()
  video.play().catch(()=>{})
 })
-player.addEventListener('close',()=>video.pause())
+for(const player of players)player.addEventListener('close',()=>player.querySelector('video').pause())
 function showImage(img,label){
  $('#photo img').src=img.src
  $('#photo img').alt=img.alt
@@ -36,7 +39,7 @@ function showImage(img,label){
  photo.showModal()
 }
 $('#enlarge').onclick=()=>showImage($('#screen'),views[active].textContent)
-for(const modal of [player,photo]){
+for(const modal of [...players,photo]){
  modal.querySelector('[data-close]').onclick=()=>modal.close()
  modal.onclick=e=>{if(e.target===modal)modal.close()}
 }
@@ -132,7 +135,7 @@ function draw(t){
 }
 function frame(t){
  request=0
- if(!visible||document.hidden||player.open||photo.open||reduced.matches)return
+ if(!visible||document.hidden||players.some(p=>p.open)||photo.open||reduced.matches)return
  if(t-painted>=41){
   phase+=Math.min(.07,(t-painted)/1000)
   painted=t;draw(phase)
@@ -148,5 +151,5 @@ new ResizeObserver(()=>{
 }).observe(canvas)
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;resume()}).observe(canvas)
 document.addEventListener('visibilitychange',resume)
-for(const el of [photo,player])el.addEventListener('close',resume)
+for(const el of [photo,...players])el.addEventListener('close',resume)
 reduced.addEventListener('change',resume)
