@@ -18,7 +18,7 @@ window.jamFeatures = [
     screen: {file: 'features/push-seq', alt: 'Push 2 display with step 3 selected in PXL Seq. Cutoff and resonance have purple locks.', frame: [0, 0, 960, 160, 960]},
     intro: 'Hold a step and turn a knob. Give one bass note a darker sound while the rest of the loop stays bright.',
     items: [
-      {name: 'Connect the display', body: 'Close Ableton Live. In JAM, press Command-U, scan for MIDI ports and connect the Push 2 Live Port. Beta 4.1 fixes a USB detection issue that could leave the display blank.'},
+      {name: 'Connect the display', body: 'Close Ableton Live. Press Command+U on Mac or Ctrl+U on Windows, scan for MIDI ports and connect the Push 2 Live Port. The Windows mapping still needs a test with a physical controller.'},
       {name: 'Play in key', body: 'In Dual Decks, select a track below the display and press Note. Start at the bottom left for the tonic. Move right through the scale or up a fourth. Drum tracks play kit hits.'},
       {name: 'Record a clip', body: 'Press Record and tap a slot. The pads switch back to Note so you can play. Turn the knobs to record changes on sixteenth notes. Press Record again to keep the loop playing.'},
       {name: 'Edit a pattern', body: 'Press Browse and pick a MIDI slot. Use the top two rows for steps, row 3 for bars and rows 4–5 for notes or drums. Rows 6–7 adjust the generator. Apply keeps your edits.'},
@@ -109,7 +109,7 @@ window.jamFeatures = [
     ]
   },
   {
-    title: 'Audio and sync',
+    title: 'Audio and sync on Mac',
     screen: {file: 'features/routing', alt: 'Studio MIDI routing with buttons for Audio & Sync, Tuner and MIDI latency.', frame: [285, 210, 870, 441, 1440]},
     intro: 'Use Audio & Sync in the Mac app to set up your interface and external synths.',
     items: [
@@ -123,7 +123,7 @@ window.jamFeatures = [
   {
     title: 'Studio on Mac',
     screen: {file: 'features/modulation', alt: 'The modulation output panel with the LFO and its assignments.', frame: [0, 521, 1100, 329, 1440]},
-    intro: 'The full Mac host adds plug-ins, hardware control and native recording to Studio.',
+    intro: 'The Mac edition uses Core Audio and Metal. It adds Audio Units, native recording and connections to companion apps.',
     items: [
       {name: 'Audio Units', body: 'Load a MIDI effect, an instrument and up to three stereo inserts per lane. Edit each plug-in in its own window.'},
       {name: 'Modulation outputs', body: 'Route a lane’s LFO and envelope to plug-in parameters or external MIDI CC. Arm the outputs separately.'},
@@ -140,9 +140,9 @@ window.jamFeatures.push({
   items: [
     {name: 'Follow A', body: 'Choose instruments on B and review their quiet, medium and busy clips. As you play more notes on A, B can bring in busier parts.'},
     {name: 'Harmony', body: 'Let pitched clips follow A’s key and the notes you play. Play a lane on B yourself to take it back.'},
-    {name: 'Optional planning', body: 'For online suggestions, sign in to the Codex CLI with your own ChatGPT account. With Codex access, you can ask Astra for a clip map or scene order.'},
-    {name: 'Scene planner', body: 'Protect A and ask for four different scenes on B, four bars each, from sparse to full. Check the order before you start.'},
-    {name: 'What gets shared', body: 'Online requests send your directions, limits and clip or scene numbers with counts. Your audio and MIDI stay on your Mac.'}
+    {name: 'Optional planning', body: 'On Mac, sign in to the Codex CLI with your own ChatGPT account. With Codex access, you can ask Astra for a clip map or scene order.'},
+    {name: 'Scene planner', body: 'On Mac, protect A and ask for four different scenes on B, four bars each, from sparse to full. Check the order before you start.'},
+    {name: 'What gets shared', body: 'On Mac, online requests send your directions, limits and clip or scene numbers with counts. Your audio and MIDI stay on your Mac.'}
   ]
 })
 window.jamFeatures.push({
@@ -154,6 +154,6 @@ window.jamFeatures.push({
     {name: 'Edit the parts', body: 'JAM estimates notes and rhythms on a sixteenth-note grid. Check the downbeat and bass line. Tweak the clips, save MIDI or export four rough stems as WAVs.'},
     {name: 'Split the decks', body: 'Stop playback and choose Both decks before importing. Launch matching scenes to play keys on A and rhythm and bass on B.'},
     {name: 'Save a guide', body: 'Pick a melody from a deck, the live mix or Studio. Save MIDI keeps the active MIDI parts on separate tracks. Save ABC writes a score with your melody and optional harmony.'},
-    {name: 'Connect PXL Music', body: 'PXL Music is a separate app in development. For direct exchange, run a compatible version on this Mac and allow local access. Click Connect in JAM and review the helper before approving. With generation enabled, send a guide to a project, then bring the finished WAV back into JAM.'}
+    {name: 'Connect PXL Music', body: 'Direct exchange is Mac-only. Run a compatible version of the separate PXL Music app on this Mac and allow local access. Click Connect in JAM and review the helper before approving. With generation enabled, send a guide to a project, then bring the finished WAV back into JAM.'}
   ]
 })
