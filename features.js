@@ -8,6 +8,7 @@ window.jamFeatures = [
       {name: 'Launch on the bar', body: 'Select A or B and press 1–8 to queue a scene. Click a single clip to bring one part in or out.'},
       {name: 'Play an instrument', body: 'Click a machine name above its fader. Keys, drum pads and sound controls open on that side while the other mixer stays live.'},
       {name: 'Crossfader and cuts', body: 'Cut the bass on B before fading across. Hold a cut for a temporary change and release to snap back.'},
+      {name: 'Console artwork', body: 'Switch from Faders to Console. Watch both decks’ waveforms before the crossfader, even when only one side is audible. Click the waveform display to hide or restore the animated artwork.'},
       {name: 'Dub one hit', body: 'Leave the deck sends off. Hold DUB on the drum channel for one hit, then let go and hear the repeats trail off. Use REV to add space to just the synth.'},
       {name: 'Save a set', body: 'A .pxlset file keeps both decks, the mix, instrument settings, applied clip edits and imported audio together.'}
     ]
@@ -113,7 +114,7 @@ window.jamFeatures = [
     items: [
       {name: 'Audio Units', body: 'Load a MIDI effect, an instrument and up to three stereo inserts per lane. Edit each plug-in in its own window.'},
       {name: 'Modulation outputs', body: 'Route a lane’s LFO and envelope to plug-in parameters or external MIDI CC. Arm the outputs separately.'},
-      {name: 'Push 2', body: 'Use the controller pads to launch scenes, play notes and edit clips. Turn the encoders to adjust channel levels and instrument controls.'},
+      {name: 'Push 2 preview', body: 'Choose Studio → Push 2 Controller to try the 8 × 8 mapping. Tracks run down the rows and scenes across the columns. Page switches track banks in Studio or decks in Dual Decks. The mapping has yet to be tested on a physical Push 2.'},
       {name: 'Master recording', body: 'Record the output after the limiter, including hosted Audio Units, as a stereo 32-bit float WAV at the device sample rate.'},
       {name: 'OSC output', body: 'Choose Send OSC to PXL VJ in the Studio menu to send tempo, beat, scenes and mix changes to a compatible OSC receiver on this Mac.'},
       {name: 'PXL VJ return', body: 'Monitor a running PXL VJ window inside Studio at up to 12 frames per second. The return carries video only.'}

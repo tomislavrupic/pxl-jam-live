@@ -45,6 +45,9 @@ em,h2 span{color:var(--orange);font-style:normal}
 .setup a:last-child{grid-column:3}
 .setup a:hover{color:var(--ink);text-decoration-color:currentColor}
 .setup summary:hover,.setup a:hover{text-decoration:underline;text-underline-offset:4px}
+.pushGuide{display:flex;flex-wrap:wrap;column-gap:14px;align-items:baseline}
+.pushGuide a{font-weight:620;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.pushGuide a:hover{color:var(--ink)}
 .switches{gap:30px;justify-content:center;margin:0 auto 20px}
 .switches button{color:var(--muted);font-size:16px;position:relative;padding:8px 0;font-weight:620}
 .switches button:hover,.switches [aria-pressed=true]{color:white}
