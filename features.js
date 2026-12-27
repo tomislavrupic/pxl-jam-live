@@ -14,6 +14,19 @@ window.jamFeatures = [
     ]
   },
   {
+    title: 'Push 2',
+    screen: {file: 'features/push-seq', alt: 'Push 2 display with step 3 selected in PXL Seq. Cutoff and resonance have purple locks.', frame: [0, 0, 960, 160, 960]},
+    intro: 'Hold a step and turn a knob. Give one bass note a darker sound while the rest of the loop stays bright.',
+    items: [
+      {name: 'Connect the display', body: 'Close Ableton Live. In JAM, press Command-U, scan for MIDI ports and connect the Push 2 Live Port. Beta 4.1 fixes a USB detection issue that could leave the display blank.'},
+      {name: 'Play in key', body: 'In Dual Decks, select a track below the display and press Note. Start at the bottom left for the tonic. Move right through the scale or up a fourth. Drum tracks play kit hits.'},
+      {name: 'Record a clip', body: 'Press Record and tap a slot. The pads switch back to Note so you can play. Turn the knobs to record changes on sixteenth notes. Press Record again to keep the loop playing.'},
+      {name: 'Edit a pattern', body: 'Press Browse and pick a MIDI slot. Use the top two rows for steps, row 3 for bars and rows 4–5 for notes or drums. Rows 6–7 adjust the generator. Apply keeps your edits.'},
+      {name: 'Lock a sound', body: 'Hold a step and turn an encoder. Purple marks the locked values. To clear one, hold the step and Shift, then press the matching button below the display.'},
+      {name: 'Mix both decks', body: 'Clip restores both launch grids. Mix shows channel levels on Push. Master puts deck A on knobs 1–4 and B on 5–8. The touch strip holds your crossfade when you lift your finger.'}
+    ]
+  },
+  {
     title: 'Camelot keys',
     screen: {file: 'camelot-linked-preview', alt: 'Linked Camelot wheel with the minor and major rings and the next key preview.', frame: [0, 64, 747, 464, 1500]},
     intro: 'Give each deck its own key or move both around the wheel together.',
@@ -114,7 +127,6 @@ window.jamFeatures = [
     items: [
       {name: 'Audio Units', body: 'Load a MIDI effect, an instrument and up to three stereo inserts per lane. Edit each plug-in in its own window.'},
       {name: 'Modulation outputs', body: 'Route a lane’s LFO and envelope to plug-in parameters or external MIDI CC. Arm the outputs separately.'},
-      {name: 'Push 2 preview', body: 'Choose Studio → Push 2 Controller to try the 8 × 8 mapping. Tracks run down the rows and scenes across the columns. Page switches track banks in Studio or decks in Dual Decks. In Beta 4, MIDI can connect while the display stays blank. This is a known USB detection issue.'},
       {name: 'Master recording', body: 'Record the output after the limiter, including hosted Audio Units, as a stereo 32-bit float WAV at the device sample rate.'},
       {name: 'OSC output', body: 'Choose Send OSC to PXL VJ in the Studio menu to send tempo, beat, scenes and mix changes to a compatible OSC receiver on this Mac.'},
       {name: 'PXL VJ return', body: 'Monitor a running PXL VJ window inside Studio at up to 12 frames per second. The return carries video only.'}
