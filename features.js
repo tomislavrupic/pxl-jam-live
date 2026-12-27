@@ -114,7 +114,7 @@ window.jamFeatures = [
     items: [
       {name: 'Audio Units', body: 'Load a MIDI effect, an instrument and up to three stereo inserts per lane. Edit each plug-in in its own window.'},
       {name: 'Modulation outputs', body: 'Route a lane’s LFO and envelope to plug-in parameters or external MIDI CC. Arm the outputs separately.'},
-      {name: 'Push 2 preview', body: 'Choose Studio → Push 2 Controller to try the 8 × 8 mapping. Tracks run down the rows and scenes across the columns. Page switches track banks in Studio or decks in Dual Decks. The mapping has yet to be tested on a physical Push 2.'},
+      {name: 'Push 2 preview', body: 'Choose Studio → Push 2 Controller to try the 8 × 8 mapping. Tracks run down the rows and scenes across the columns. Page switches track banks in Studio or decks in Dual Decks. In Beta 4, MIDI can connect while the display stays blank. This is a known USB detection issue.'},
       {name: 'Master recording', body: 'Record the output after the limiter, including hosted Audio Units, as a stereo 32-bit float WAV at the device sample rate.'},
       {name: 'OSC output', body: 'Choose Send OSC to PXL VJ in the Studio menu to send tempo, beat, scenes and mix changes to a compatible OSC receiver on this Mac.'},
       {name: 'PXL VJ return', body: 'Monitor a running PXL VJ window inside Studio at up to 12 frames per second. The return carries video only.'}
