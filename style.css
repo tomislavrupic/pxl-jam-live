@@ -51,6 +51,11 @@ em,h2 span{color:var(--orange);font-style:normal}
 .setup details p+p{margin-top:12px}
 .setup a,.platform div a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#59616b}
 .platform div a{white-space:nowrap}
+.fieldGuide{grid-column:1/-1;display:flex;align-items:center;gap:clamp(10px,3cqw,16px);border-top:1px solid var(--line);padding-top:16px;font-weight:720;font-size:clamp(14px,4cqw,18px);line-height:1.28}
+.fieldGuide img{flex:none;box-shadow:0 3px 8px #0005}
+.fieldGuide small{display:block;color:var(--muted);font-size:clamp(12px,3cqw,14px);font-weight:500;margin-top:4px}
+.fieldGuide svg{margin-left:auto;color:var(--orange);flex:none}
+.fieldGuide:hover{color:var(--orange)}
 .platform .short{display:none}
 .setup a:hover,.platform div a:hover,.setup summary:hover{color:var(--ink);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
 @container(max-width:446px){
