@@ -3,10 +3,17 @@ const $=s=>document.querySelector(s)
 const views=[...document.querySelectorAll('[data-view]')]
 const descriptions=[
  'Queue a scene on either side. Use the crossfader and cuts to bring it into the mix.',
- 'Play the bass on A and adjust FM-16 on B. Each instrument opens in its own half of the mixer.',
- 'Move around the Camelot wheel on A. The teal outline shows where B will land before you commit.',
- 'Roll a new bass variation, adjust a few steps and apply it when it feels right.',
- 'Record scene launches on the Studio timeline. Keep the sections you like and edit the rest.'
+ 'Open the Camelot wheel to choose the next key while the other deck keeps playing.',
+ 'Follow the bass from its clip through 32 TRIO to the mixer. Select any channel along the bottom to see its rack.',
+ 'Generate a new acid line in Fruitfly Acid, then shape it with the filter while both decks play.',
+ 'Record a take and compare Deck A, Deck B and the stereo mix. Export the mix as a WAV.'
+]
+const imageDescriptions=[
+ $('#screen').alt,
+ 'The Camelot wheel above Deck A with Deck B’s clip grid alongside it.',
+ 'The 32 TRIO bass synth in the A03 rack with the signal path on the left and 16 channels below.',
+ 'Fruitfly Acid’s glowing wings, Generate button and sound controls in the B04 synth rack.',
+ 'Orange and teal deck waveforms above the white stereo mix on the Timeline.'
 ]
 let active=0
 function show(i){
@@ -14,7 +21,7 @@ function show(i){
  views.forEach((v,j)=>v.setAttribute('aria-pressed',j===active))
  const v=views[active]
  $('#screen').src='media/'+v.dataset.view+'.png'
- $('#screen').alt='PXL JAM on Mac, '+v.textContent+' view'
+ $('#screen').alt=imageDescriptions[active]
  $('#counter').textContent='0'+(active+1)+' / 05'
  $('#explain').textContent=descriptions[active]
 }

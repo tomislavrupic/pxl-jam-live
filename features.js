@@ -1,7 +1,7 @@
 window.jamFeatures = [
   {
     title: 'Dual Decks',
-    screen: {file: 'decks', alt: 'Two banks of clips, a shared crossfader and separate dub echo and reverb sends.', frame: [0, 60, 1500, 670, 1500]},
+    screen: {file: 'beta5/decks', alt: 'Two banks of clips, a shared crossfader and separate dub echo and reverb sends.', frame: [0, 60, 1500, 670, 1500]},
     intro: 'Play two sets at one tempo, with eight channels and eight scenes on each side.',
     items: [
       {name: 'Load either side', body: 'Bring in a factory song, a Studio session or an imported project. A new deck waits for your cue.'},
@@ -11,6 +11,24 @@ window.jamFeatures = [
       {name: 'Console artwork', body: 'Switch from Faders to Console. Watch both decks’ waveforms before the crossfader, even when only one side is audible. Click the waveform display to hide or restore the animated artwork.'},
       {name: 'Dub one hit', body: 'Leave the deck sends off. Hold DUB on the drum channel for one hit, then let go and hear the repeats trail off. Use REV to add space to just the synth.'},
       {name: 'Save a set', body: 'A .pxlset file keeps both decks, the mix, instrument settings, applied clip edits and imported audio together.'}
+    ]
+  },
+  {
+    title: 'Racks',
+    screen: {file: 'beta5/racks', alt: '32 TRIO and its signal path in the bass rack.', frame: [0, 60, 1500, 852, 1500]},
+    intro: 'Each of the sixteen channels has its own rack.',
+    items: [
+      {name: 'Select a channel', body: 'Choose a channel along the bottom. The signal path on the left shows what plays it and where its sound goes.'},
+      {name: 'Shape the sound', body: 'Select an instrument to open its controls. Add a pedal after it or select the mixer to set the level.'}
+    ]
+  },
+  {
+    title: 'Timeline',
+    screen: {file: 'beta5/timeline', alt: 'The two decks and their combined stereo waveform.', frame: [0, 55, 1500, 190, 1500]},
+    intro: 'Keep playing while Timeline records your take.',
+    items: [
+      {name: 'Follow the mix', body: 'Orange shows Deck A and teal shows Deck B. The white waveform shows the mix after the crossfader.'},
+      {name: 'Export WAV', body: 'Finish the take and export the stereo mix.'}
     ]
   },
   {
@@ -28,7 +46,7 @@ window.jamFeatures = [
   },
   {
     title: 'Camelot keys',
-    screen: {file: 'camelot-linked-preview', alt: 'Linked Camelot wheel with the minor and major rings and the next key preview.', frame: [0, 64, 747, 464, 1500]},
+    screen: {file: 'beta5/keys', alt: 'The Camelot wheel with minor and major keys above Deck A.', frame: [0, 64, 747, 464, 1500]},
     intro: 'Give each deck its own key or move both around the wheel together.',
     items: [
       {name: 'Minor and major', body: 'The inner ring runs from 1A to 12A in minor. The outer ring pairs each key with its relative major, from 1B to 12B.'},
