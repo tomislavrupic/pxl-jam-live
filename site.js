@@ -21,7 +21,7 @@ function show(i){
 views.forEach((v,i)=>v.onclick=()=>show(i))
 $('.pager button').onclick=()=>show(active-1)
 $('.pager button:last-child').onclick=()=>show(active+1)
-const players=[$('#prism'),$('#player')], photo=$('#photo')
+const players=[$('#catPlayer'),$('#prism'),$('#player')], photo=$('#photo')
 document.querySelectorAll('[data-play]').forEach(a=>a.onclick=e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
  const player=document.getElementById(a.dataset.play||'player')

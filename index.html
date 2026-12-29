@@ -6,16 +6,16 @@
 <title>PXL JAM — An improvisational DAW for Mac and Windows</title>
 <meta name="description" content="Download PXL JAM Beta 5 for Mac or Beta 4.1 for Windows. Build channel racks, play two decks and record your performance on Mac.">
 <meta name="theme-color" content="#0c0f13">
-<meta property="og:title" content="PXL JAM — Two decks, one live set">
+<meta property="og:title" content="PXL JAM Beta 5 for Mac — The Cat Mix">
 <meta property="og:description" content="PXL JAM Beta 5 brings Decks, Racks and Timeline to Mac. Beta 4.1 remains available for Windows x64.">
 <link rel="canonical" href="https://tomislavrupic.github.io/pxl-jam-live/">
-<meta property="og:image" content="https://tomislavrupic.github.io/pxl-jam-live/media/preview.png">
-<meta property="og:image:alt" content="PXL JAM title with the orange and teal waves of the two decks">
+<meta property="og:image" content="https://tomislavrupic.github.io/pxl-jam-live/media/cat-mix.jpg">
+<meta property="og:image:alt" content="PXL JAM Beta 5 with a headphone-wearing cat on a vinyl record">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=0.10.6-beta.41-pxl800">
-<script src="features.js?v=0.10.6-beta.41-win1" defer></script><script src="site.js?v=0.10.6-beta.41-prism" defer></script>
+<link rel="stylesheet" href="style.css?v=beta5-cat">
+<script src="features.js?v=0.10.6-beta.41-win1" defer></script><script src="site.js?v=beta5-cat" defer></script>
 </head>
 <body id="top">
 <header class="wrap nav">
@@ -39,6 +39,11 @@
      <a class="download windows" href="https://github.com/tomislavrupic/pxl-jam-live/releases/download/v0.10.6-beta.41/PXL-JAM-0.10.6-beta.41-Windows-x64.zip" aria-label="Download for Windows x64" aria-describedby="windowsInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long">Download for </span>Windows</span></a>
      <div id="windowsInfo">Windows 10/11 · x64<br>Unsigned preview<span class="long"> · </span><a href="https://github.com/tomislavrupic/pxl-jam-live/releases/download/v0.10.6-beta.41/PXL-JAM-0.10.6-beta.41-Windows-x64.zip.sha256" aria-label="Windows SHA-256 checksum">SHA-256</a></div>
     </div>
+    <a href="media/cat-mix.mp4" class="catMix" id="cat-mix" data-play="catPlayer" aria-haspopup="dialog" aria-controls="catPlayer">
+     <img src="media/cat-mix.jpg" width="128" height="72" alt="">
+     <span>Watch the Cat Mix<small>Beta 5 demo · 0:59</small></span>
+     <svg width="26" height="26" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15l13-7.5Z"/></svg>
+    </a>
     <a href="media/prism-rain.mp4" class="play" data-play="prism" aria-haspopup="dialog" aria-controls="prism" aria-label="Watch Prism Rain, a 30-second Push 2 demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15l13-7.5Z"/></svg>Watch Prism Rain <span>0:30</span></a>
     <div class="setup">
      <details>
@@ -98,6 +103,10 @@
  </section>
 </main>
 <footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="31" height="30">PXL JAM</a><span>Pixel Records</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="catPlayer" aria-labelledby="catTitle">
+ <div class="bar"><span id="catTitle">Beta 5 &nbsp; / &nbsp; The Cat Mix</span><button aria-label="Close video" data-close>×</button></div>
+ <video controls playsinline preload="none" poster="media/cat-mix.jpg" src="media/cat-mix.mp4"><track kind="captions" label="English" src="media/cat-mix.vtt" srclang="en"></video>
+</dialog>
 <dialog id="prism" aria-labelledby="prismTitle">
  <div class="bar"><span id="prismTitle">Prism Rain &nbsp; / &nbsp; Push 2 demo</span><button aria-label="Close video" data-close>×</button></div>
  <video controls playsinline preload="none" poster="media/prism-rain.jpg" src="media/prism-rain.mp4"><track kind="captions" label="English" src="media/prism-rain.vtt" srclang="en"></video>
